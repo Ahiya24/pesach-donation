@@ -9,33 +9,36 @@
     <meta property="og:image" content="poster.png">
     
     <style>
-        :root { --red: #b30000; --blue: #2e3192; }
+        :root { --red: #b30000; --blue: #2e3192; --telegram: #0088cc; }
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f4f4; text-align: center; margin: 0; padding: 0; overflow-x: hidden; }
-        header { background: var(--red); color: white; padding: 15px; border-bottom: 5px solid var(--blue); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        header { background: var(--red); color: white; padding: 15px; border-bottom: 5px solid var(--blue); }
         
-        /* שורת תורמים רצה - עם שמות נוצריים */
-        .ticker-wrap { background: #333; color: #fff; padding: 8px 0; font-size: 14px; overflow: hidden; position: relative; }
+        .ticker-wrap { background: #333; color: #fff; padding: 8px 0; font-size: 14px; overflow: hidden; }
         .ticker { display: inline-block; white-space: nowrap; animation: marquee 30s linear infinite; padding-right: 100%; }
         @keyframes marquee { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-        .container { max-width: 500px; margin: 15px auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; position: relative; }
+        .container { max-width: 500px; margin: 15px auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
         .poster-img { width: 100%; display: block; border-bottom: 3px solid #eee; }
         
         .progress-section { padding: 15px; background: #fff5f5; }
-        .progress-bar { background: #ddd; height: 25px; border-radius: 20px; overflow: hidden; margin: 10px 0; border: 1px solid #ccc; position: relative; }
-        .progress-fill { background: linear-gradient(90deg, var(--red), #ff4d4d); width: 74.2%; height: 100%; transition: width 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .progress-bar { background: #ddd; height: 25px; border-radius: 20px; overflow: hidden; margin: 10px 0; border: 1px solid #ccc; }
+        .progress-fill { background: linear-gradient(90deg, var(--red), #ff4d4d); width: 74.2%; height: 100%; transition: width 0.8s ease; }
         
-        .btn { border: none; padding: 15px; margin: 5px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; width: 90%; transition: 0.2s; color: white; outline: none; }
-        .blood-btn { background: var(--blue); animation: pulse 1.5s infinite; position: relative; overflow: hidden; }
+        .btn { border: none; padding: 15px; margin: 5px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; width: 90%; transition: 0.2s; color: white; text-decoration: none; display: inline-block; }
+        .blood-btn { background: var(--blue); animation: pulse 1.5s infinite; }
         .money-btn { background: var(--red); width: 28%; font-size: 16px; }
-        .whatsapp-btn { background: #25D366; margin-top: 15px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; margin-right: auto; }
+        .whatsapp-btn { background: #25D366; margin-top: 15px; font-size: 16px; }
+        
+        /* כפתור טלגרם חדש */
+        .telegram-btn { background: var(--telegram); margin-top: 10px; font-size: 16px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,136,204,0.3); }
+        
         .btn:hover { opacity: 0.9; transform: translateY(-2px); }
 
         #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; }
         #popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 20px; z-index: 101; width: 80%; max-width: 350px; border: 4px solid var(--red); }
         
-        .blood-drop { position: absolute; color: var(--red); font-size: 24px; pointer-events: none; animation: drop 1s forwards; z-index: 10; }
-        @keyframes drop { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(120px); } }
+        .satire-disclaimer { color: #999; font-size: 11px; margin-top: 20px; padding: 0 20px; font-style: italic; }
+        
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
     </style>
 </head>
@@ -67,8 +70,16 @@
             <button class="btn money-btn" onclick="handleDonate('360')">360 ₪</button>
             <button class="btn money-btn" onclick="handleDonate('1000')">1000 ₪</button>
         </div>
+        
         <button class="btn whatsapp-btn" onclick="shareWhatsApp()">שתף בוואטסאפ</button>
+        
+        <a href="https://t.me/Laugh_hhh" target="_blank" class="btn telegram-btn">לעוד בדיחות בערוץ הטלגרם שלנו 🚀</a>
     </div>
+
+    <div class="satire-disclaimer">
+        הבהרה: אתר זה הינו תוכן סאטירי והומוריסטי בלבד. אין לראות בנאמר בו אמת או קריאה לפעולה כלשהי. חג שמח!
+    </div>
+    <br>
 </div>
 
 <div id="overlay" onclick="hide()"></div>
@@ -86,12 +97,10 @@
     const goal = 1000;
 
     function handleDonate(type, btnEl) {
-        const sound = document.getElementById('heartSound');
-        sound.currentTime = 0; sound.play().catch(e => {});
-
+        try { document.getElementById('heartSound').play(); } catch(e) {}
         let text = "";
         if(type === 'blood') {
-            bloodCount++; updateUI(); createDrop(btnEl);
+            bloodCount++; updateUI();
             text = "<strong>תודה על התרומה!</strong><br>המנה הועברה למחסן המרכזי. בזכותך יהיו מצות לכולם.";
         } else {
             text = "תרומתך על סך <strong>" + type + " ₪</strong> התקבלה. חג שמח!";
@@ -105,14 +114,6 @@
         document.getElementById('count').innerHTML = bloodCount;
         let percent = (bloodCount / goal) * 100;
         document.getElementById('bar').style.width = (percent > 100 ? 100 : percent) + "%";
-    }
-
-    function createDrop(el) {
-        const drop = document.createElement('div');
-        drop.className = 'blood-drop'; drop.innerHTML = '💧';
-        drop.style.left = "50%"; drop.style.top = "20px";
-        el.appendChild(drop);
-        setTimeout(() => drop.remove(), 1000);
     }
 
     function shareWhatsApp() {
