@@ -24,20 +24,18 @@
         .progress-bar { background: #ddd; height: 25px; border-radius: 20px; overflow: hidden; margin: 10px 0; border: 1px solid #ccc; }
         .progress-fill { background: linear-gradient(90deg, var(--red), #ff4d4d); width: 74.2%; height: 100%; transition: width 0.8s ease; }
         
-        .btn { border: none; padding: 15px; margin: 5px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; width: 90%; transition: 0.2s; color: white; text-decoration: none; display: inline-block; }
+        .btn { border: none; padding: 15px; margin: 5px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; width: 90%; transition: 0.2s; color: white; text-decoration: none; display: inline-block; box-sizing: border-box; }
         .blood-btn { background: var(--blue); animation: pulse 1.5s infinite; }
         .money-btn { background: var(--red); width: 28%; font-size: 16px; }
         .whatsapp-btn { background: #25D366; margin-top: 15px; font-size: 16px; }
-        
-        /* כפתור טלגרם חדש */
-        .telegram-btn { background: var(--telegram); margin-top: 10px; font-size: 16px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,136,204,0.3); }
+        .telegram-btn { background: var(--telegram); margin-top: 10px; font-size: 16px; border: 2px solid #fff; }
         
         .btn:hover { opacity: 0.9; transform: translateY(-2px); }
 
         #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; }
         #popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 20px; z-index: 101; width: 80%; max-width: 350px; border: 4px solid var(--red); }
         
-        .satire-disclaimer { color: #999; font-size: 11px; margin-top: 20px; padding: 0 20px; font-style: italic; }
+        .satire-disclaimer { color: #999; font-size: 11px; margin-top: 20px; padding: 0 20px; font-style: italic; line-height: 1.4; }
         
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
     </style>
@@ -95,13 +93,14 @@
 <script>
     let bloodCount = 742;
     const goal = 1000;
+    const bitlyLink = "https://bit.ly/kimcha-depischa-2026"; // הקישור המקוצר שלך
 
     function handleDonate(type, btnEl) {
         try { document.getElementById('heartSound').play(); } catch(e) {}
         let text = "";
         if(type === 'blood') {
             bloodCount++; updateUI();
-            text = "<strong>תודה על התרומה!</strong><br>המנה הועברה למחסן המרכזי. בזכותך יהיו מצות לכולם.";
+            text = "<strong>תודה על התרומה!</strong><br>המנה הועברה למחסן המרכזית. בזכותך יהיו מצות לכולם.";
         } else {
             text = "תרומתך על סך <strong>" + type + " ₪</strong> התקבלה. חג שמח!";
         }
@@ -117,8 +116,8 @@
     }
 
     function shareWhatsApp() {
-        const url = window.location.href;
-        const text = encodeURIComponent("חייבים להשלים את המכסה לפסח! תרמתי עכשיו מנת דם לקמחא דפסחא התשפ\"ו, כנסו גם: " + url);
+        // עכשיו משתף את הקישור של ביטלי ולא את ה-URL של הדפדפן
+        const text = encodeURIComponent("חייבים להשלים את המכסה לפסח! תרמתי עכשיו מנת דם לקמחא דפסחא התשפ\"ו, כנסו גם: " + bitlyLink);
         window.open("https://api.whatsapp.com/send?text=" + text);
     }
 
